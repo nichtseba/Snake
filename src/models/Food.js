@@ -8,7 +8,7 @@ export default class Food {
 
         // Erstelle das Essen an einer zufälligen Position
         const position = this.field.getRandomPosition();
-        this.food = this.scene.add.image(position.x, position.y, 'apple02').setInteractive();
+        this.food = this.scene.physics.add.image(position.x, position.y, 'apple02').setInteractive();
 
         // Setze den Ursprung des Rechtecks auf die Mitte
         this.food.setOrigin(0.5);

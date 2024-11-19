@@ -45,7 +45,7 @@ export default class Game extends Phaser.Scene {
     if (!this.snakeM.alive) return;
 
     let directions = {
-      left: Phaser.Math.Vector2.LEFT,
+      left: Phaser.Math.Vector2.LEFT, 
       right: Phaser.Math.Vector2.RIGHT,
       up: Phaser.Math.Vector2.UP,
       down: Phaser.Math.Vector2.DOWN,
@@ -64,6 +64,11 @@ export default class Game extends Phaser.Scene {
         this.snakeM.faceDirection(vector, animations[direction]);
       }
     }
-    this.snakeM.update(time);
+    if (this.snakeM.update(time)) {
+    if (this.physics.overlap(this.snakeM.snakeHead, this.food.food)) {
+      this.snakeM.grow(); // Schlange wächst
+      this.food.respawn(); // Neues Positionieren des Essens
+    }
+  }
   }
 }

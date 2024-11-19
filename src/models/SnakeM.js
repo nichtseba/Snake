@@ -13,6 +13,7 @@ export default class SnakeM {
     this.bodyParts = []; // Speicher für Körpersegment-Bilder
 
     // Kopf der Schlange erstellen
+    const startPosition = this.scene.field.alignToGrid(100, 300);
     this.snakeHead = this.scene.physics.add.sprite(100, 300, "snakeRight");
     this.snakeHead.setCollideWorldBounds(true);
     this.snakeHead.body.onWorldBounds = true;
@@ -27,6 +28,10 @@ export default class SnakeM {
     this.bodyPartLength = this.snakeHead.displayWidth;
 
     // Schwanz der Schlange erstellen und hinzufügen
+    const tailPosition = this.scene.field.alignToGrid(
+      startPosition.x - this.scene.field.tileSize,
+      startPosition.y
+    );
     this.body.push(
       this.scene.physics.add.sprite(100 - this.bodyPartLength, 300, "tailLeft") //berechnung damit der schwanz direkt hinterm kopf spawnt
     );
@@ -96,8 +101,8 @@ export default class SnakeM {
   move() {
     let oldHeadPosition = { x: this.snakeHead.x, y: this.snakeHead.y };
     this.directions.unshift(this.direction.clone());
-    this.snakeHead.x += this.direction.x * this.bodyPartLength;
-    this.snakeHead.y += this.direction.y * this.bodyPartLength;
+    this.snakeHead.x += this.direction.x * this.scene.field.tileSize;
+    this.snakeHead.y += this.direction.y * this.scene.field.tileSize;
 
     if (
       this.snakeHead.x > this.scene.game.config.width ||
@@ -162,5 +167,24 @@ export default class SnakeM {
       let directionKey = `${prevDirection.x},${prevDirection.y}`;
       this.body[tailIndex].setTexture(textureMap[directionKey]);
     }
+  }
+  grow() {
+    // Position des letzten Teils der Schlange ermitteln
+    let lastPart = this.body[this.body.length - 1];
+    let newPart = this.scene.physics.add.sprite(
+      lastPart.x,
+      lastPart.y,
+      "tailRight"
+    );
+  
+    // Neues Segment zur Schlange hinzufügen
+    this.body.push(newPart);
+  
+    // Richtung für das neue Segment übernehmen
+    this.directions.push(this.directions[this.directions.length - 1]);
+  
+    // Kollisionsprüfung hinzufügen
+    this.scene.physics.add.collider(this.snakeHead, newPart, this.endGame, null, this);
+
   }
 }
