@@ -68,4 +68,99 @@ export default class SnakeM {
     this.alive = false;
     console.log("Game Over!");
   }
+  faceDirection(vector, animation) {
+    this.gameStarted = true;
+    let oppositeVector = new Phaser.Math.Vector2(-vector.x, -vector.y);
+    if (!this.keyLock && !this.direction.equals(oppositeVector)) {
+      this.moveEvents.push(vector);
+      this.keyLock = true;
+      this.snakeHead.anims.play(animation, true);
+    }
+  }
+
+  //updated den Zustand an einer gewissen Zeit wird in jedem Frame aufgerufen TODO wahrscheinlich in View
+  update(time) {
+    if (time >= this.moveTime && this.gameStarted) {
+      //time aktueller Zeitpunkt MoveTime: angabe wieviel Zeit zwischen den Eingaben vergehen muss
+      this.keyLock = false;
+      if (this.moveEvents.length > 0) {
+        this.direction = this.moveEvents.shift();
+      }
+      this.move();
+      return true; //erfolgreiche bewegung
+    }
+    return false;
+  }
+  //Move Funktion um die Schlange zu bewegen
+  //Kopf wird bewegt und alle Körperteile nehmen die Position ihres Vorgängers an
+  move() {
+    let oldHeadPosition = { x: this.snakeHead.x, y: this.snakeHead.y };
+    this.directions.unshift(this.direction.clone());
+    this.snakeHead.x += this.direction.x * this.bodyPartLength;
+    this.snakeHead.y += this.direction.y * this.bodyPartLength;
+
+    if (
+      this.snakeHead.x > this.scene.game.config.width ||
+      this.snakeHead.x < 0 ||
+      this.snakeHead.y > this.scene.game.config.height ||
+      this.snakeHead.y < 0
+    )
+      return;
+
+    for (let i = 1; i < this.body.length; i++) {
+      let oldBodyPosition = { x: this.body[i].x, y: this.body[i].y };
+      let oldBodyDirection = this.directions[i];
+      this.body[i].x = oldHeadPosition.x;
+      this.body[i].y = oldHeadPosition.y;
+      oldHeadPosition = oldBodyPosition;
+      this.setBodyPartTexture(i, oldBodyDirection);
+    }
+    this.setTailTexture();
+    if (this.positions.length > this.body.length * this.bodyPartLength) {
+      this.positions.pop();
+      this.directions.pop();
+    }
+    this.moveTime = this.scene.time.now + this.speed;
+  }
+
+  setBodyPartTexture(i, oldBodyDirection) {
+    if (!oldBodyDirection.equals(this.directions[i - 1])) {
+      let prevDirection = `${this.directions[i - 1].x},${
+        this.directions[i - 1].y
+      }`;
+      let currDirection = `${oldBodyDirection.x},${oldBodyDirection.y}`;
+      let textureMap = {
+        "1,0,0,-1": "bodyUpRight",
+        "0,1,-1,0": "bodyUpRight",
+        "-1,0,0,1": "bodyRightUp",
+        "0,-1,1,0": "bodyRightUp",
+        "0,1,1,0": "bodyRightDown",
+        "-1,0,0,-1": "bodyRightDown",
+        "0,-1,-1,0": "bodyDownRight",
+        "1,0,0,1": "bodyDownRight",
+      };
+      let directionKey = `${prevDirection},${currDirection}`;
+      this.body[i].setTexture(textureMap[directionKey]);
+    } else {
+      if (oldBodyDirection.y != 0) {
+        this.body[i].setTexture("bodyVertical");
+      } else {
+        this.body[i].setTexture("bodyHorizontal");
+      }
+    }
+  }
+  setTailTexture() {
+    let tailIndex = this.body.length - 1;
+    if (tailIndex > 0) {
+      let prevDirection = this.directions[tailIndex - 1];
+      let textureMap = {
+        "0,-1": "tailDown",
+        "0,1": "tailUp",
+        "-1,0": "tailRight",
+        "1,0": "tailLeft",
+      };
+      let directionKey = `${prevDirection.x},${prevDirection.y}`;
+      this.body[tailIndex].setTexture(textureMap[directionKey]);
+    }
+  }
 }
