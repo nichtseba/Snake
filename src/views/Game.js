@@ -9,20 +9,20 @@ export default class Game extends Phaser.Scene {
   preload() {
     this.load.image("apple", pngImages.apple);
     this.load.image("apple02", jpgImages.apple02);
-    this.load.image("snakeRight", "assets/head_right.png");
-    this.load.image("snakeLeft", "assets/snake/head_left.png");
-    this.load.image("snakeUp", "assets/snake/head_up.png");
-    this.load.image("snakeDown", "assets/snake/head_down.png");
-    this.load.image("bodyHorizontal", "assets/snake/body_horizontal.png");
-    this.load.image("bodyVertical", "assets/snake/body_vertical.png");
-    this.load.image("bodyRightUp", "assets/snake/body_rightup.png");
-    this.load.image("bodyRightDown", "assets/snake/body_rightdown.png");
-    this.load.image("bodyDownRight", "assets/snake/body_downright.png");
-    this.load.image("bodyUpRight", "assets/snake/body_upright.png");
-    this.load.image("tailRight", "assets/snake/tail_right.png");
-    this.load.image("tailLeft", "assets/snake/tail_left.png");
-    this.load.image("tailUp", "assets/snake/tail_up.png");
-    this.load.image("tailDown", "assets/snake/tail_down.png");
+    this.load.image("snakeRight", pngImages.head_right.png);
+    this.load.image("snakeLeft", pngImages.head_left.png);
+    this.load.image("snakeUp", pngImages.head_up.png);
+    this.load.image("snakeDown", pngImages.head_down.png);
+    this.load.image("bodyHorizontal", pngImages.body_horizontal.png);
+    this.load.image("bodyVertical", pngImages.body_vertical.png);
+    this.load.image("bodyRightUp", pngImages.body_rightup.png);
+    this.load.image("bodyRightDown", pngImages.body_rightdown.png);
+    this.load.image("bodyDownRight", pngImages.body_downright.png);
+    this.load.image("bodyUpRight", pngImages.body_upright.png);
+    this.load.image("tailRight", pngImages.tail_right.png);
+    this.load.image("tailLeft", pngImages.tail_left.png);
+    this.load.image("tailUp", pngImages.tail_up.png);
+    this.load.image("tailDown", pngImages.tail_down.png);
   }
 
   create() {
