@@ -3,6 +3,7 @@ import Field from "../models/Field.js";
 import pngImages from "../assets/images/*.png";
 import jpgImages from "../assets/images/*.jpg";
 import Phaser from "phaser";
+import SnakeM from "../models/SnakeM.js";
 
 export default class Game extends Phaser.Scene {
   preload() {
@@ -27,8 +28,8 @@ export default class Game extends Phaser.Scene {
   create() {
     this.field = new Field(this, this.scale.width, this.scale.height, 50);
     this.field.drawGrid();
-    this.snake = new Snake(this, 400, 100);
-    this.physics.world.enable(this.snake.body[0]);
+    this.snakeM = new SnakeM(this, 400, 100);
+    this.physics.world.enable(this.snakeM.body[0]);
 
 
     this.food = new Food(this, this.field);

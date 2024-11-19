@@ -31,12 +31,11 @@ export default class SnakeM {
       this.scene.physics.add.sprite(100 - this.bodyPartLength, 300, "tailLeft") //berechnung damit der schwanz direkt hinterm kopf spawnt
     );
 
-    
     // Bewegung initialisieren
     this.direction = Phaser.Math.Vector2.RIGHT; // Startet mit Bewegung nach rechts
     this.directions.unshift(this.direction.clone()); // Erste Richtung speichern
 
-    // TODO Sounds laden 
+    // TODO Sounds laden
     // this.eat = this.scene.sound.add("eat"); // Sound beim Essen
     // this.hit = this.scene.sound.add("hit"); // Sound beim Zusammenstoß
 
