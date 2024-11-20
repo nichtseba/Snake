@@ -1,15 +1,14 @@
 import Food from "../models/Food.js";
 import Field from "../models/Field.js";
 import pngImages from "../assets/images/*.png";
-import jpgImages from "../assets/images/*.jpg";
 import SnakePngImages from "../assets/snake/*.png";
+import JpgImages from "../assets/images/*.jpg";
 import Phaser from "phaser";
 import SnakeM from "../models/SnakeM.js";
 
 export default class Game extends Phaser.Scene {
   preload() {
-    this.load.image("apple", pngImages.apple);
-    this.load.image("apple02", jpgImages.apple02);
+    this.load.image("food", pngImages.apple);
     this.load.image("snakeRight", SnakePngImages.head_right);
     this.load.image("snakeLeft", SnakePngImages.head_left);
     this.load.image("snakeUp", SnakePngImages.head_up);
@@ -24,11 +23,15 @@ export default class Game extends Phaser.Scene {
     this.load.image("tailLeft", SnakePngImages.tail_left);
     this.load.image("tailUp", SnakePngImages.tail_up);
     this.load.image("tailDown", SnakePngImages.tail_down);
+    this.load.image("background", JpgImages.background);
   }
 
   create() {
-    this.field = new Field(this, this.scale.width, this.scale.height, 50);
-    this.field.drawGrid();
+    let bg = this.add.image(0, 0, "background");
+    bg.displayWidth = this.sys.canvas.width;
+    bg.displayHeight = this.sys.canvas.height;
+    bg.setOrigin(0, 0);
+
     this.snakeM = new SnakeM(this, 400, 100);
     this.physics.world.enable(this.snakeM.body[0]);
     this.cursors = this.input.keyboard.createCursorKeys();
