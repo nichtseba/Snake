@@ -33,19 +33,16 @@ export default class Game extends Phaser.Scene {
     this.physics.world.enable(this.snakeM.body[0]);
     this.cursors = this.input.keyboard.createCursorKeys();
 
-    this.food = new Food(this, this.field);
+    this.food = new Food(this, 400, 300, this.snakeM);
+    this.physics.world.enable(this.food);
   }
 
   update(time) {
-    this.food.food.on("pointerdown", () => {
-      this.food.respawn();
-    });
-
     //Input Controller
     if (!this.snakeM.alive) return;
 
     let directions = {
-      left: Phaser.Math.Vector2.LEFT, 
+      left: Phaser.Math.Vector2.LEFT,
       right: Phaser.Math.Vector2.RIGHT,
       up: Phaser.Math.Vector2.UP,
       down: Phaser.Math.Vector2.DOWN,
@@ -65,10 +62,10 @@ export default class Game extends Phaser.Scene {
       }
     }
     if (this.snakeM.update(time)) {
-    if (this.physics.overlap(this.snakeM.snakeHead, this.food.food)) {
-      this.snakeM.grow(); // Schlange wächst
-      this.food.respawn(); // Neues Positionieren des Essens
+      if (this.physics.overlap(this.snakeM.body[0], this.food)) {
+        this.snakeM.grow(); // Schlange wächst
+        this.food.reposition(); // Neues Positionieren des Essens
+      }
     }
-  }
   }
 }
