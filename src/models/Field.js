@@ -20,16 +20,19 @@ export default class Field {
 
     // Methode, die eine zufällige Position im Raster zurückgibt
     getRandomPosition() {
-        // Zufällige Kachelkoordinaten
-        let x = Phaser.Math.Between(0, this.cols - 1);
-        let y = Phaser.Math.Between(0, this.rows - 1);
-
-        // Berechne die Mitte der Kachel
-        let centerX = x * this.tileSize + this.tileSize / 2;
-        let centerY = y * this.tileSize + this.tileSize / 2;
-
-        return { x: centerX, y: centerY };
-    }
+        const gridWidth = this.scene.scale.width / this.tileSize;
+        const gridHeight = this.scene.scale.height / this.tileSize;
+      
+        // Wähle eine zufällige Gitterlinie, ohne die äußersten zu wählen
+        const xIndex = Phaser.Math.Between(1, gridWidth - 2); // Index der Tile-Spalte
+        const yIndex = Phaser.Math.Between(1, gridHeight - 2); // Index der Tile-Reihe
+      
+        // Berechne die exakte Kreuzungsposition
+        const x = xIndex * this.tileSize;
+        const y = yIndex * this.tileSize;
+      
+        return { x, y };
+      }
 
     // Methode, die das Raster zeichnet
     drawGrid() {
