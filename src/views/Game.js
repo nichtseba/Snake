@@ -28,7 +28,7 @@ export default class Game extends Phaser.Scene {
       this.controller = new GameController(this);
     }
   
-    update(time) {
-      this.controller.update(time);
+    update(time,delta) {
+      this.controller.update(time,delta);
     }
-  }
+  } 
