@@ -5,6 +5,7 @@ import SnakeView from "../views/SnakeView.js";
 import FoodView from "../views/FoodView.js";
 import ObstacleModel from "../models/ObstacleModel.js";
 import ObstacleView from "../views/ObstacleView";
+import HelmetItem from "../models/Helmet.js";
 
 export default class GameController {
   constructor(scene) {
@@ -20,6 +21,7 @@ export default class GameController {
     this.foodView = new FoodView(scene, this.foodModel);
     this.obstacleModel = new ObstacleModel(scene, this.field);
     this.obstacleView = new ObstacleView(scene);
+    this.helmetItem = new HelmetItem(scene, this.field);
     this.cursors = this.scene.input.keyboard.createCursorKeys();
 
     this.keyLock = false; // Sperrt Tasteneingaben, um schnelle Richtungswechsel zu verhindern
@@ -81,14 +83,22 @@ export default class GameController {
         const obstaclePos = this.field.alignToGrid(obstacle.x, obstacle.y);
 
         if (snakeHeadPos.x === obstaclePos.x && snakeHeadPos.y === obstaclePos.y) {
-            this.snakeModel.alive = false;
+            if (this.snakeModel.lives > 1) {
+                this.snakeModel.loseLife();
+                this.obstacleModel.removeObstacle(obstacle.x, obstacle.y);
+                this.obstacleView.removeObstacle(obstacle.x, obstacle.y);
+            } else {
+                this.snakeModel.loseLife();
+                if (!this.snakeModel.alive) {
+                    this.endGame();
+                }
+            }
             return true;
         }
     }
     return false;
-}
+  }
   
-
   checkSnakeFoodCollision() {
     if (
       this.scene.physics.overlap(this.snakeModel.snakeHead, this.foodModel.food)
@@ -132,9 +142,20 @@ export default class GameController {
     }
   }
 
+  checkSnakeHelmetCollision() {
+    if (
+      this.scene.physics.overlap(this.snakeModel.snakeHead, this.helmetItem.sprite)
+    ) {
+      this.helmetItem.onCollision(this.snakeModel);
+      this.helmetItem.spawn(); // Respawn des Helm-Items
+      return true;
+    }
+    return false;
+  }
+
   // endGame() markiert die Schlange als tot
   endGame() {
-    this.alive = false;
+    this.snakeModel.alive = false;
   }
 
   // update() wird in jedem Frame aufgerufen, um die Eingaben zu verarbeiten, die Schlange zu bewegen
@@ -155,6 +176,7 @@ export default class GameController {
           this.snakeView.updateBodyTextures();
           this.checkSnakeFoodCollision();
           this.checkSnakeObstacleCollision();
+          this.checkSnakeHelmetCollision();
           this.checkWallCollision(this.snakeModel.snakeHead);
         }
       } else if (!this.snakeModel.alive) {
