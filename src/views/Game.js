@@ -24,11 +24,11 @@ export default class Game extends Phaser.Scene {
     this.load.image("tailDown", SnakePngImages.tail_down);
     this.load.image("dungeon_background", jpgImages.dungeon_background);
     this.load.image("obstacle", pngImages.obstacle);
-    this.load.image("helmet",pngImages.helmet);
-    this.load.image("mysterybox",pngImages.mysterybox);
-    this.load.image("fire",pngImages.fire_);
-    this.load.image("potion",pngImages.potion);
-    this.load.image("multiplikatir",pngImages.multiplikator_);
+    this.load.image("helmet", pngImages.helmet);
+    this.load.image("mysterybox", pngImages.mysterybox);
+    this.load.image("fire", pngImages.fire_);
+    this.load.image("potion", pngImages.potion);
+    this.load.image("multiplikatir", pngImages.multiplikator_);
   }
 
   create() {
