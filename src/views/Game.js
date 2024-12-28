@@ -23,7 +23,7 @@ export default class Game extends Phaser.Scene {
     this.load.image("tailUp", SnakePngImages.tail_up);
     this.load.image("tailDown", SnakePngImages.tail_down);
     this.load.image("dungeon_background", jpgImages.dungeon_background);
-    this.load.image("obstacle", pngImages.obstacle);
+    this.load.image("obstacle_brick", pngImages.obstacle_brick);
     this.load.image("helmet", pngImages.helmet);
   }
 
