@@ -28,7 +28,7 @@ export default class Game extends Phaser.Scene {
     this.load.image("mysterybox", pngImages.mysterybox);
     this.load.image("fire", pngImages.fire_);
     this.load.image("potion", pngImages.potion);
-    this.load.image("multiplikatir", pngImages.multiplikator_);
+    this.load.image("multiplikator", pngImages.multiplikator_);
   }
 
   create() {
