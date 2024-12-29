@@ -6,7 +6,8 @@ export default class SnakeModel {
     this.directions = [];
     this.positions = [];
     this.moveTime = 0;
-    this.speed = 150
+    this.lives = 2;
+    this.speed = 150;
     this.alive = true;
     this.direction = Phaser.Math.Vector2.UP;
     this.directions.unshift(this.direction.clone());
@@ -64,5 +65,12 @@ export default class SnakeModel {
     
       this.moveTime = this.scene.time.now + this.speed;
       return true;
+    }
+
+    loseLife() {
+      this.lives -= 1;
+      if (this.lives <= 0) {
+        this.alive = false;
+      }
     }
   }

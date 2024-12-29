@@ -25,10 +25,13 @@ export default class Game extends Phaser.Scene {
     this.load.image("dungeon_background", jpgImages.dungeon_background);
     this.load.image("obstacle", pngImages.obstacle);
     this.load.image("helmet", pngImages.helmet);
+<<<<<<< HEAD
     this.load.image("mysterybox", pngImages.mysterybox);
     this.load.image("fire", pngImages.fire_);
     this.load.image("potion", pngImages.potion);
     this.load.image("multiplikator", pngImages.multiplikator_);
+=======
+>>>>>>> Sebastian2
   }
 
   create() {
