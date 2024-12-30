@@ -5,12 +5,14 @@ export default class SnakeModel {
     this.body = [];
     this.directions = [];
     this.positions = [];
-    this.moveTime = 0;
-    this.lives = 2;
+    this.score =0;
+    this.lives = 1;
     this.speed = 150;
+    this.moveTime = this.speed;
     this.alive = true;
     this.direction = Phaser.Math.Vector2.UP;
     this.directions.unshift(this.direction.clone());
+    this.isDoublePointsActive = false; // Flag, das angibt, ob der Multiplikator aktiv ist
   }
   
   // Die grow() Methode fügt der Schlange ein neues Segment am Ende hinzu,
@@ -29,6 +31,34 @@ export default class SnakeModel {
     this.directions.push(lastDirection.clone());
   
     this.scene.physics.add.collider(this.snakeHead, newPart, this.endGame, null, this);
+
+    // Punktestand erhöhen, jedes Mal wenn die Schlange wächst
+  this.addPoints(10); // 10 Punkte für jedes Wachsen der Schlange, du kannst das anpassen
+
+  }
+
+  doublePoints(isActive) {
+    this.isDoublePointsActive = isActive;
+  }
+
+  addPoints(amount) {
+
+    if (this.isDoublePointsActive) {
+      amount *= 2; // Verdoppelt die Punkte
+    }
+
+    this.score += amount; // Punktestand erhöhen
+    console.log('Score:', this.score); // Optional: Ausgabe des Punktestands im Konsolenlog
+  }
+
+  // Setzt die Geschwindigkeit der Schlange
+  setSpeed(speed) {
+    this.speed = speed;
+  }
+
+  // Gibt die aktuelle Geschwindigkeit der Schlange zurück
+  getSpeed() {
+    return this.speed;
   }
     
     // Bewegt den Schlangenkopf in die aktuelle Richtung und aktualisiert die Positionen der Körpersegmente,
