@@ -4,6 +4,7 @@ import jpgImages from "../assets/images/*.jpg";
 import SnakePngImages from "../assets/snake/*.png";
 import Phaser from "phaser";
 import ObstacleModel from "../models/ObstacleModel.js";
+import MysteryBox from "../models/Mysterybox.js";
 
 export default class Game extends Phaser.Scene {
   preload() {
@@ -25,8 +26,9 @@ export default class Game extends Phaser.Scene {
     this.load.image("dungeon_background", jpgImages.dungeon_background);
     this.load.image("obstacle_brick", pngImages.obstacle_brick);
     this.load.image("helmet", pngImages.helmet);
-    this.load.image("speedup" , pngImages.speedup);
+    this.load.image("speedup" , pngImages.potion);
     this.load.image("multiplikator" , pngImages.multiplikator_);
+    this.load.image("mysteryBox", pngImages.mysteryBox);
   }
 
   create() {

@@ -8,6 +8,7 @@ import ObstacleView from "../views/ObstacleView";
 import HelmetItem from "../models/Helmet.js";
 import SpeedUp from "../models/SpeedUp.js"
 import Multiplikator from "../models/Multiplikator.js";
+import MysteryBox from "../models/Mysterybox.js";
 
 export default class GameController {
   constructor(scene) {
@@ -26,7 +27,9 @@ export default class GameController {
     this.speedup = new SpeedUp(scene,this.field);
     this.helmetItem = new HelmetItem(scene, this.field);
     this.multiplikator = new Multiplikator(scene, this.field);
+    this.mysteryBox = new MysteryBox(scene, this.field);
     this.cursors = this.scene.input.keyboard.createCursorKeys();
+    
   
 
     this.keyLock = false; // Sperrt Tasteneingaben, um schnelle Richtungswechsel zu verhindern
@@ -182,6 +185,17 @@ export default class GameController {
     return false;
   }
 
+  checkSnakeMysteryBoxCollision() {
+    if (
+      this.scene.physics.overlap(this.snakeModel.snakeHead, this.mysteryBox.sprite)
+    ) {
+      this.mysteryBox.onCollision(this.snakeModel);
+      this.mysteryBox.spawn(); // Respawn des mysterybox-Items
+      return true;
+    }
+    return false;
+  }
+
   // endGame() markiert die Schlange als tot
   endGame() {
     this.snakeModel.alive = false;
@@ -209,6 +223,7 @@ export default class GameController {
           this.checkWallCollision(this.snakeModel.snakeHead);
           this.checkSnakeSpeedUpCollision();
           this.checkSnakeMultiplikatorCollision();
+          this.checkSnakeMysteryBoxCollision();
         }
       } else if (!this.snakeModel.alive) {
         this.endGame();

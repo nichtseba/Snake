@@ -1,11 +1,19 @@
-export default class Item {
+export default class Item{
     constructor(scene, field, type) {
       this.scene = scene;
       this.field = field;
       this.type = type;
       this.sprite = null;
       this.spawn();
+      
     }
+    onCollision(snake) {
+      // Logik, was passiert, wenn die Schlange das Item berührt
+      console.log(`Item ${this.type} wurde eingesammelt!`);
+      this.destroy();
+    }
+
+    
   
     spawn() {
       const position = this.field.getRandomPosition();
@@ -41,4 +49,5 @@ export default class Item {
         this.sprite = null;
       }
     }
+  
   }
