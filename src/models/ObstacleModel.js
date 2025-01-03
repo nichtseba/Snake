@@ -42,6 +42,9 @@ export default class ObstacleModel {
         { x: 160, y: height - 200 },
         { x: 200, y: height - 240 },
         { x: 200, y: height - 280 },
+
+        { x: 200, y: height - 280 },
+        { x: 200, y: height - 280 },
     ];
 
     obstaclePositions.forEach(pos => {
