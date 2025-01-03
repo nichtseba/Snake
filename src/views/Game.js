@@ -5,6 +5,8 @@ import SnakePngImages from "../assets/snake/*.png";
 import Phaser from "phaser";
 import ObstacleModel from "../models/ObstacleModel.js";
 import MysteryBox from "../models/Mysterybox.js";
+import powerups from "../assets/images/powerups/*.png";
+import handicaps from "../assets/images/handicaps/*.png";
 
 export default class Game extends Phaser.Scene {
   preload() {
@@ -29,6 +31,9 @@ export default class Game extends Phaser.Scene {
     this.load.image("speedup" , pngImages.speed);
     this.load.image("multiplikator" , pngImages.multiplikator_);
     this.load.image("mysteryBox", pngImages.mysteryBox);
+    this.load.image("fire", pngImages.fire_);
+    this.load.image("fireball", powerups.fire);
+    this.load.image("potion", powerups.potion);
   
   }
 

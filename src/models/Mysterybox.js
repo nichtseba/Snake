@@ -4,11 +4,13 @@ import SpeedUp from './SpeedUp'; // Beispiel für Speed-Up Item
 import Multiplikator from './Multiplikator'; // Beispiel für das Multiplikator Item
 import HelmetItem from './Helmet';
 import Freeze from './Freeze';
+import FireItem from './Fire';
+import PotionItem from './Potion';
 
 export default class MysteryBox extends Item {
   constructor(scene, field) {
     super(scene, field, 'mysteryBox');
-    this.items = [SpeedUp, Multiplikator, HelmetItem, Freeze]; // Liste von möglichen Power-ups
+    this.items = [SpeedUp, Multiplikator, HelmetItem, Freeze, FireItem, PotionItem ]; // Liste von möglichen Power-ups
   }
 
   onCollision(snake) {
