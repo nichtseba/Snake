@@ -9,6 +9,7 @@ import HelmetItem from "../models/Helmet.js";
 import SpeedUp from "../models/SpeedUp.js"
 import Multiplikator from "../models/Multiplikator.js";
 import MysteryBox from "../models/Mysterybox.js";
+import Freeze from "../models/Freeze.js";
 
 export default class GameController {
   constructor(scene) {
@@ -24,10 +25,11 @@ export default class GameController {
     this.foodView = new FoodView(scene, this.foodModel);
     this.obstacleModel = new ObstacleModel(scene, this.field);
     this.obstacleView = new ObstacleView(scene);
-    this.speedup = new SpeedUp(scene,this.field);
-    this.helmetItem = new HelmetItem(scene, this.field);
-    this.multiplikator = new Multiplikator(scene, this.field);
     this.mysteryBox = new MysteryBox(scene, this.field);
+    //this.freeze = new Freeze (scene, this.field);
+    //this.speedup = new SpeedUp(scene,this.field);
+    //this.helmetItem = new HelmetItem(scene, this.field);
+    //this.multiplikator = new Multiplikator(scene, this.field);
     this.cursors = this.scene.input.keyboard.createCursorKeys();
     
   
@@ -150,6 +152,17 @@ export default class GameController {
     }
   }
 
+  /*checkSnakeFreezeCollision() {
+    if (
+      this.scene.physics.overlap(this.snakeModel.snakeHead, this.freeze.sprite)
+    ) {
+      this.freeze.onCollision(this.snakeModel);
+      this.freeze.spawn(); // Respawn des Freeze-Items
+      return true;
+    }
+    return false;
+  }
+
   checkSnakeHelmetCollision() {
     if (
       this.scene.physics.overlap(this.snakeModel.snakeHead, this.helmetItem.sprite)
@@ -184,6 +197,7 @@ export default class GameController {
     }
     return false;
   }
+*/
 
   checkSnakeMysteryBoxCollision() {
     if (
@@ -219,11 +233,13 @@ export default class GameController {
           this.snakeView.updateBodyTextures();
           this.checkSnakeFoodCollision();
           this.checkSnakeObstacleCollision();
-          this.checkSnakeHelmetCollision();
           this.checkWallCollision(this.snakeModel.snakeHead);
-          this.checkSnakeSpeedUpCollision();
-          this.checkSnakeMultiplikatorCollision();
+         // this.checkSnakeHelmetCollision();
+         // this.checkSnakeSpeedUpCollision();
+          //this.checkSnakeMultiplikatorCollision();
+          //this.checkSnakeFreezeCollision();
           this.checkSnakeMysteryBoxCollision();
+      
         }
       } else if (!this.snakeModel.alive) {
         this.endGame();

@@ -13,8 +13,25 @@ export default class SnakeModel {
     this.direction = Phaser.Math.Vector2.UP;
     this.directions.unshift(this.direction.clone());
     this.isDoublePointsActive = false; // Flag, das angibt, ob der Multiplikator aktiv ist
+    this.isFrozen= false;  //neuer Zustand für eingefrorene Bewegung
   }
+
+  // Bewegung der Schlange einfrieren
+  freeze() {
+    this.isFrozen = true;
+    this.setSpeed(3000);
+  }
+
+   // Bewegung der Schlange wieder aktivieren
+   unfreeze() {
+    this.isFrozen = false;
+    this.setSpeed(150);
+  }
+
   
+
+
+
   // Die grow() Methode fügt der Schlange ein neues Segment am Ende hinzu,
   // basierend auf der Richtung des letzten Segments. Es wird ein neues Sprite erstellt
   // und zur Schlange hinzugefügt, wobei eine Kollision mit dem Kopf verhindert wird.

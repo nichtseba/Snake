@@ -3,11 +3,12 @@ import Item from './Item';
 import SpeedUp from './SpeedUp'; // Beispiel für Speed-Up Item
 import Multiplikator from './Multiplikator'; // Beispiel für das Multiplikator Item
 import HelmetItem from './Helmet';
+import Freeze from './Freeze';
 
 export default class MysteryBox extends Item {
   constructor(scene, field) {
     super(scene, field, 'mysteryBox');
-    this.items = [SpeedUp, Multiplikator, HelmetItem]; // Liste von möglichen Power-ups
+    this.items = [SpeedUp, Multiplikator, HelmetItem, Freeze]; // Liste von möglichen Power-ups
   }
 
   onCollision(snake) {
@@ -17,6 +18,8 @@ export default class MysteryBox extends Item {
 
     // Erstelle das Power-up und gebe es der Schlange
     randomItem.onCollision(snake);
+    // Konsolenausgabe des Power-ups, das durch die MysteryBox gegeben wurde
+    console.log(`MysteryBox-Item wurde eingesammelt! Das ausgewählte Power-up ist: ${randomItem.constructor.name}`);
 
     // Zerstöre das MysteryBox-Item nach der Kollision
     this.destroy();
