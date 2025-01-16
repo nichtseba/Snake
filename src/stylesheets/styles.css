@@ -166,7 +166,7 @@ canvas {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 1.5rem;
+  font-size: 2.5rem;
   font-weight: bold;
   pointer-events: none; /* Text ist nicht klickbar */
 }
@@ -252,4 +252,63 @@ canvas {
 }
 .MenuContainer2 {
   display: none;
+}
+
+/* Credit-Seite */
+.credits-section {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.credits-section h1 {
+  font-size: 2em;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.credits-section p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.credits-section ul {
+  margin: 10px 0;
+  padding: 0; /* Entfernt Einrückung der Liste */
+  text-align: center; /* Zentriert die Liste */
+  list-style-type: none; /* Entfernt die Punkte */
+}
+
+.credits-section li {
+  font-size: 1.1em; /* Gleiche Schriftgröße wie Absatz */
+  line-height: 1.6; /* Gleiche Zeilenhöhe wie Absatz */
+}
+
+
+.BackstoryContainer {
+  position: absolute;
+  width: 1800px;
+  height: 1200px;
+  /* background: Rolle; */
+  background-image: url("../assets/images/backstory.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex; /* Aktiviert Flexbox */
+  flex-direction: column; /* Elemente vertikal anordnen */
+  justify-content: center; /* Zentriert den Inhalt vertikal */
+  align-items: center; /* Zentriert den Inhalt horizontal */
+  padding: 150px 370px; /* Vergrößerter Abstand vom Rand */
+  box-sizing: border-box; /* Bezieht Padding in die Größe mit ein */
+  overflow: hidden; /* Verhindert, dass Text aus */
+}
+
+.BackstoryContainer p {
+  font-size: 1.5em; /* Schriftgröße für Lesbarkeit */
+  line-height: 1.8; /* Angenehmer Zeilenabstand */
+  color: #000; /* Dunkle Schriftfarbe passend zur Rolle */
+  text-align: justify; /* Text im Blocksatz für saubere Optik */
+  margin: 0;
+  text-align: center;
 }

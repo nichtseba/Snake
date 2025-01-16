@@ -1,0 +1,61 @@
+html,
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: flex-end; /* Inhalte zum rechten Rand ausrichten */
+    align-items: center; /* Inhalte vertikal zentrieren */
+    height: 100vh; /* Volle Höhe des Viewports */
+    background: #f5e0d3; /* Hintergrundfarbe */
+    background-image: url("/src/assets/images/start_menue.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.MenuContainer {
+    display: flex;
+    flex-direction: column; /* Buttons untereinander anordnen */
+    gap: 40px; /* Abstand zwischen den Buttons */
+    margin-right: 20%; /* Abstand zum rechten Rand */
+}
+
+.BackstoryContainer {
+    display: flex;
+    flex-direction: column; /* Buttons untereinander anordnen */
+    gap: 40px; /* Abstand zwischen den Buttons */
+    margin-right: 20%; /* Abstand zum rechten Rand */
+}
+
+
+button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 450px; /* Breitere Buttons */
+    height: 150px; /* Höhere Buttons */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+}
+
+button img {
+    position: absolute;
+    width: 100%; /* Bild passt zur Button-Breite */
+    z-index: -1; /* Bild hinter den Text */
+}
+
+button span {
+    font-size: 2.5rem; /* Größerer Text */
+    font-weight: bold;
+    pointer-events: none; /* Text ist nicht klickbar */
+}
