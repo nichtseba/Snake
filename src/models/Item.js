@@ -1,14 +1,21 @@
+import ObstacleModel from "./ObstacleModel.js";
+
 export default class Item {
     constructor(scene, field, type) {
       this.scene = scene;
       this.field = field;
       this.type = type;
       this.sprite = null;
+      this.obstacleModel = new ObstacleModel(scene, field);
       this.spawn();
     }
   
     spawn() {
-      const position = this.field.getRandomPosition();
+      let position;
+      do {
+        position = this.field.getRandomPosition();
+      } while (this.obstacleModel.isItemInObstacle(position.x, position.y));
+      
       this.x = position.x;
       this.y = position.y;
       this.createSprite();

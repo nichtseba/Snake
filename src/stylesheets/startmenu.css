@@ -1,4 +1,4 @@
-html,
+html
 body {
   height: 100vh;
   margin: 0;
@@ -15,7 +15,7 @@ body {
     align-items: center; /* Inhalte vertikal zentrieren */
     height: 100vh; /* Volle Höhe des Viewports */
     background: #f5e0d3; /* Hintergrundfarbe */
-    background-image: url("/src/assets/images/start_menue.png");
+    background-image: url("../assets/images/start_menue.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
