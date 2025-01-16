@@ -1,12 +1,106 @@
 <!DOCTYPE html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./stylesheets/styles.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./stylesheets/styles.css" />
     <title>Dragon´s Dungeon</title>
-</head>
-<body>
-    <script src="./main.js"></script>
-</body>
+  </head>
+  <body>
+    <!-- 1200x800 -->
+    <div class="MenuContainer">
+      <div class="TopButtonBar">
+        <div class="dropDown">
+          <img
+            class="roundButton dropbutton"
+            alt="1"
+            src="./assets/menus/button_Skin.png"
+          />
+          <div class="dropdownContent">
+            <img class="dropdownbg" src="./assets/menus/dropdown.png" />
+            <div class="dropflexbox">
+              <img
+                class="dropdownitem"
+                alt="2"
+                src="./assets/menus/button_Skin 1.png"
+                onclick="swapImages(this)"
+              />
+              <img
+                class="dropdownitem"
+                alt="3"
+                src="./assets/menus/button_Skin 2.png"
+                onclick="swapImages(this)"
+              />
+            </div>
+          </div>
+        </div>
+
+        <img class="roundButton" src="./assets/menus/button_musicOn.png" />
+        <img
+          class="roundButton musicOff"
+          src="./assets/menus/button_musicOff.png"
+        />
+      </div>
+      <div class="CrownBar">
+        <div class="crownContainer">
+          <img class="crown" src="./assets/menus/button_hauptmenue.png" />
+          <span class="crownText">HAUPTMENU</span>
+        </div>
+      </div>
+      <div class="InsideContainer">
+        <div class="statustext">DU BIST GESTORBEN :/</div>
+        <div class="crownContainer">
+          <img class="kronen" src="./assets/menus/banner_withCrown.png" />
+          <span class="ScoreText">35</span>
+        </div>
+        <div class="highScoretext">HIGHSCORE: 100</div>
+      </div>
+      <div class="BottomButtonContainer">
+        <button class="StartButton" id="startButton">
+          <img src="./assets/menus/button.png" />
+          <span>START</span>
+        </button>
+
+        <button class="StartButton" id="levelButton">
+          
+            <img src="./assets/menus/button.png" />
+          </a>
+          <span>LEVEL</span>
+        </button>
+      </div>
+    </div>
+    <!-- Ende des Hauptmenus -->
+    <div class="MenuContainer2">
+      <div class="CrownBar2">
+        <div class="crownContainer2">
+          <img class="crown2" src="/src/assets/menus/button_hauptmenue.png" />
+          <span class="crownText2">LEVELS</span>
+        </div>
+      </div>
+      <div class="InsideContainer2">
+        <div class="LevelContainer">
+          <div class="level level1"></div>
+          <p>Level 1</p>
+          <p>Dragon Dungeon</p>
+        </div>
+        <div class="LevelContainer">
+          <div class="level level2"></div>
+          <p>Level 2</p>
+          <p>Mythical Forest</p>
+        </div>
+        <div class="LevelContainer">
+          <div class="level level3"></div>
+          <p>Level 3</p>
+          <p>Serpentine Sunset</p>
+        </div>
+      </div>
+      <div class="BottomButtonContainer">
+        
+          <img class="backButton" id="backButton" src="/src/assets/menus/button_back.png" />
+        
+      </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+    <script src="./menu.js"></script>
+  </body>
 </html>
