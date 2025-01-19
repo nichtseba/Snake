@@ -7,7 +7,7 @@ body {
   align-items: center;
 }
 body {
-  background-image: url("/src/assets/images/WS_Hintergrundbild.jpg");
+  background-image: url("../assets/images/WS_Hintergrundbild.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -93,13 +93,13 @@ body {
     background-size: cover;
   }
   .storyMode {
-    background-image: url(/src/assets/images/Story.png);
+    background-image: url(../assets/images/Story.png);
   }
   .endlessMode {
-    background-image: url(/src/assets/images/Endless.png);
+    background-image: url(../assets/images/Endless.png);
     
 
   }
   .labyrinthMode {
-    background-image: url(/src/assets/images/Labyrinth.png);
+    background-image: url(../assets/images/Labyrinth.png);
   }

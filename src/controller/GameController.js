@@ -133,7 +133,8 @@ export default class GameController {
   }
 
   drawAllObstacles() {
-    this.obstacleModel.createObstacles();
+    //this.obstacleModel.createObstacles();
+    this.obstacleModel.createLabyrinth();
     const obstacleData = this.obstacleModel.getObstacles();
     this.obstacleView.drawAllObstacles(obstacleData);
   }
