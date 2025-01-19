@@ -12,39 +12,47 @@ export default class ObstacleModel {
   }
 
   createLabyrinth() {
+    // Spielfeldgröße und Zellengröße abrufen
     const width = this.scene.scale.width;
     const height = this.scene.scale.height;
     const tileSize = this.field.tileSize;
   
+    // Berechnung der Anzahl der horizontalen und vertikalen Zellen im Spielfeld
     const horizontalCells = Math.floor(width / tileSize);
     const verticalCells = Math.floor(height / tileSize);
   
+    // 2D-Array initialisieren, um das Labyrinth darzustellen
+    // Jede Zelle ist standardmäßig 'false' (keine Passage, also eine Wand)
     const maze = Array.from({ length: verticalCells }, () => Array(horizontalCells).fill(false));
   
+    // Rekursive Funktion zur Generierung von Passagen im Labyrinth
     const carvePassagesFrom = (cx, cy) => {
+      // Bewegungsrichtungen definieren: rechts, links, unten, oben
       const directions = [
-        { x: 1, y: 0 },
-        { x: -1, y: 0 },
-        { x: 0, y: 1 },
-        { x: 0, y: -1 }
-      ];
+        { x: 1, y: 0 },  // rechts
+        { x: -1, y: 0 }, // links
+        { x: 0, y: 1 },  // unten
+        { x: 0, y: -1 }  // oben
+    ];
   
-      // Shuffle directions
+      // // Zufälliges Mischen der Bewegungsrichtungen
       for (let i = directions.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [directions[i], directions[j]] = [directions[j], directions[i]];
       }
   
+      // Durch jede Richtung iterieren und prüfen, ob eine Passage erstellt werden kann
       directions.forEach(direction => {
-        const nx = cx + direction.x;
-        const ny = cy + direction.y;
-        const nx2 = cx + direction.x * 2;
-        const ny2 = cy + direction.y * 2;
+        const nx = cx + direction.x;        // Erste Zelle in Richtung x
+        const ny = cy + direction.y;        // Erste Zelle in Richtung y
+        const nx2 = cx + direction.x * 2;   // Zweite Zelle in Richtung x
+        const ny2 = cy + direction.y * 2;   // Zweite Zelle in Richtung y
   
+        // Prüfen, ob die zweite Zelle innerhalb der Spielfeldgrenzen liegt und ob sie noch keine Passage ist
         if (nx2 >= 0 && nx2 < horizontalCells && ny2 >= 0 && ny2 < verticalCells && !maze[ny2][nx2]) {
-          maze[ny][nx] = true;
-          maze[ny2][nx2] = true;
-          carvePassagesFrom(nx2, ny2);
+          maze[ny][nx] = true;          // Die erste Zelle wird zur Passage
+          maze[ny2][nx2] = true;        // Die zweite Zelle wird zur Passage
+          carvePassagesFrom(nx2, ny2);  // Rekursiver Aufruf für die nächste Zelle
         }
       });
     };
@@ -69,7 +77,7 @@ export default class ObstacleModel {
         ) {
           continue;
         }
-  
+        // Zellen, die keine Passagen sind (false), werden als Hindernisse hinzugefügt
         if (!maze[y][x]) {
           this.addObstacle(x * tileSize, y * tileSize, "obstacle_brick");
         }
