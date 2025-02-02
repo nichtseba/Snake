@@ -1,5 +1,5 @@
 import { startGame } from "../main.js";
-
+let prevLevel = 1;
 export default class HtmlController {
   constructor(HtmlModel) {
     this.htmlModel = HtmlModel;
@@ -9,6 +9,7 @@ export default class HtmlController {
     const startButton = document.getElementById("startButton");
     if (startButton) {
       startButton.addEventListener("click", () => {
+        this.htmlModel.setLevelId(prevLevel);
         this.startGameHandler();
       });
     }
@@ -49,7 +50,7 @@ export default class HtmlController {
   startGameHandler() {
     console.log("Spiel wird gestartet...");
     this.hideMenus();
-    console.log(this.htmlModel.getSkinId());
+    prevLevel = this.htmlModel.getLevelId();
     startGame(this.htmlModel.getLevelId(), this.htmlModel.getSkinId()); // Hier wird die Methode aus gameStarter.js aufgerufen
   }
 
